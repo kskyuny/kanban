@@ -1,0 +1,535 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  color: #1a1a2e;
+}
+
+/* ══════════════════════════════════════════
+   인증 화면
+══════════════════════════════════════════ */
+.auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px 28px 32px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.auth-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 0.88rem;
+  color: #888;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* 소셜 버튼 */
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid #e0e0e0;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  min-height: 48px;
+}
+
+.btn-google {
+  background: #fff;
+  color: #333;
+}
+.btn-google:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+.btn-github {
+  background: #24292e;
+  color: #fff;
+  border-color: #24292e;
+}
+.btn-github:hover {
+  background: #1b1f23;
+}
+
+/* 구분선 */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 16px;
+  color: #bbb;
+  font-size: 0.82rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8e8e8;
+}
+
+/* 탭 */
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  min-height: 44px;
+}
+.auth-tab.active {
+  background: #4e8cff;
+  color: #fff;
+}
+
+/* 이메일 폼 */
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.email-form label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.email-form input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.email-form input:focus {
+  border-color: #4e8cff;
+}
+
+.email-form button[type="submit"] {
+  margin-top: 6px;
+  padding: 13px;
+  background: #4e8cff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 48px;
+  transition: background 0.15s;
+}
+.email-form button[type="submit"]:hover { background: #2d6cdf; }
+.email-form button[type="submit"]:disabled { background: #a0bcf0; cursor: not-allowed; }
+
+.auth-switch {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #888;
+}
+.auth-switch a {
+  color: #4e8cff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-switch a:hover { text-decoration: underline; }
+
+.auth-feedback {
+  margin-top: 12px;
+  padding: 0;
+  font-size: 0.85rem;
+  min-height: 20px;
+  text-align: center;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.auth-feedback.error   { color: #e74c3c; background: #fdecea; padding: 10px; }
+.auth-feedback.success { color: #27ae60; background: #eafaf1; padding: 10px; }
+
+/* ══════════════════════════════════════════
+   앱 헤더
+══════════════════════════════════════════ */
+header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 14px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+header h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.user-email {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+
+.btn-signout {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+  min-height: 34px;
+}
+.btn-signout:hover { background: rgba(255,255,255,0.2); }
+
+/* ══════════════════════════════════════════
+   보드
+══════════════════════════════════════════ */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ══════════════════════════════════════════
+   컬럼
+══════════════════════════════════════════ */
+.column {
+  background: #e4e9f0;
+  border-radius: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s;
+}
+
+.column.drag-over {
+  box-shadow: 0 0 0 2px #4e8cff, 0 4px 16px rgba(78, 140, 255, 0.2);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+
+.column-header h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#todo .column-header h2        { color: #e67e22; }
+#in-progress .column-header h2 { color: #2980b9; }
+#done .column-header h2        { color: #27ae60; }
+
+.card-count {
+  background: #fff;
+  color: #888;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════
+   카드 리스트
+══════════════════════════════════════════ */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 12px 8px;
+  min-height: 56px;
+  transition: background 0.15s;
+}
+
+.card-list.drag-over-list {
+  background: rgba(78, 140, 255, 0.07);
+  border-radius: 8px;
+}
+
+/* ══════════════════════════════════════════
+   카드
+══════════════════════════════════════════ */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 40px 14px 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  transition: box-shadow 0.15s, transform 0.15s, opacity 0.15s;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.card:active { cursor: grabbing; }
+
+.card.dragging {
+  opacity: 0.4;
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.card p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #333;
+  word-break: break-all;
+}
+
+.card .delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  display: block;
+}
+.card .delete-btn:hover,
+.card .delete-btn:active { color: #e74c3c; background: #fdecea; }
+
+/* ══════════════════════════════════════════
+   드롭 플레이스홀더 / 터치 Ghost
+══════════════════════════════════════════ */
+.drop-placeholder {
+  border: 2px dashed #4e8cff;
+  border-radius: 8px;
+  height: 54px;
+  background: rgba(78, 140, 255, 0.06);
+  pointer-events: none;
+}
+
+.touch-ghost {
+  position: fixed;
+  z-index: 1000;
+  opacity: 0.85;
+  pointer-events: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  background: #fff;
+  padding: 14px 40px 14px 14px;
+  transform: scale(1.04);
+}
+.touch-ghost p { font-size: 0.92rem; line-height: 1.5; color: #333; }
+
+/* ══════════════════════════════════════════
+   카드 추가 버튼
+══════════════════════════════════════════ */
+.add-card-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 4px 12px 12px;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+  min-height: 44px;
+}
+.add-card-btn:hover,
+.add-card-btn:active { background: #d8dde6; color: #333; }
+
+/* ══════════════════════════════════════════
+   모달
+══════════════════════════════════════════ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  padding: 24px 20px 32px;
+  width: 100%;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal h3 { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; }
+
+.modal textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.modal textarea:focus { border-color: #4e8cff; }
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+}
+.modal-buttons button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  min-height: 48px;
+}
+
+#modal-confirm { background: #4e8cff; color: #fff; }
+#modal-confirm:hover,
+#modal-confirm:active { background: #2d6cdf; }
+
+#modal-cancel { background: #eee; color: #555; }
+#modal-cancel:hover,
+#modal-cancel:active { background: #ddd; }
+
+/* ══════════════════════════════════════════
+   데스크탑 (768px+)
+══════════════════════════════════════════ */
+@media (min-width: 768px) {
+  header h1 { font-size: 1.5rem; }
+  header { padding: 16px 32px; }
+  .user-email { max-width: 220px; }
+
+  .board {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 32px;
+    overflow-x: auto;
+  }
+
+  .column {
+    width: 300px;
+    min-width: 300px;
+    flex-shrink: 0;
+  }
+
+  /* 데스크탑: 삭제 버튼 hover 시만 표시 */
+  .card .delete-btn { display: none; }
+  .card:hover .delete-btn { display: block; }
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transform: translateY(-2px);
+  }
+
+  /* 데스크탑 모달: 중앙 팝업 */
+  .modal-overlay { align-items: center; }
+  .modal {
+    border-radius: 12px;
+    width: 360px;
+    padding: 28px 28px 24px;
+  }
+  .modal-buttons button {
+    flex: 0 0 auto;
+    padding: 8px 22px;
+    min-height: auto;
+    font-size: 0.9rem;
+  }
+  .modal-buttons { justify-content: flex-end; }
+}
